@@ -1,0 +1,31 @@
+{
+  "name": "demoblazeaidrivenframework",
+  "version": "1.0.0",
+  "description": "Creating Demoblaze AI Driven Framework - using playwright, typescript, playwright-bdd cucumber",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PareexitChoubisa/DemoblazeAIDrivenFramework.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/PareexitChoubisa/DemoblazeAIDrivenFramework/issues"
+  },
+  "homepage": "https://github.com/PareexitChoubisa/DemoblazeAIDrivenFramework#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "playwright-bdd": "^9.2.1",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10"
+  }
+}

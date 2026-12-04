@@ -38,7 +38,7 @@ In the Playwright initializer, choose TypeScript, `tests` as the test folder, an
 
 - `package.json` and lockfile
 - `playwright.config.ts`
-- `tsconfig.json`
+- `tsconfig.json` — add and configure in Phase 2; the Playwright initializer did not generate it in this project.
 - `.gitignore`
 - Playwright-created `tests/` files (remove starter examples when the BDD scenario is ready)
 
@@ -53,7 +53,7 @@ In the Playwright initializer, choose TypeScript, `tests` as the test folder, an
 ### Steps
 
 1. Create folders for page objects, BDD steps, fixtures/configuration, features, test data, and reports.
-2. Configure TypeScript for Node types and modern module resolution.
+2. Add the TypeScript compiler (missing from the Phase 1 initializer dependencies), then configure TypeScript for Node types and modern module resolution.
 3. Add the DemoBlaze base URL and any required test credentials to a local `.env` file.
 4. Ensure secrets and generated files are ignored by Git.
 5. Configure Playwright and `playwright-bdd` in `playwright.config.ts`.
@@ -64,6 +64,12 @@ PowerShell from the project root:
 
 ```powershell
 New-Item -ItemType Directory -Force src/pages,src/step-definitions,src/hooks,src/utils,src/config,features,test-data,reports,screenshots
+```
+
+Install the compiler because `npm ls typescript --depth=0` confirmed it is not present:
+
+```bash
+npm install -D typescript
 ```
 
 After creating configuration files:
@@ -205,3 +211,44 @@ npx playwright show-report reports/html-report
 5. Add a few scenarios and observe repeated setup.
 6. Introduce custom fixtures and rerun the same scenarios.
 7. Add scripts and expand to more pages and flows as needed.
+
+## Progress
+
+### Phase 1 — Initialize the project
+
+- [x] Check Node.js version — `node -v` returned `v24.21.0`.
+- [x] Check npm version — `npm -v` returned `11.19.0`.
+- [x] Initialize Playwright with TypeScript and install browsers — selected TypeScript, `tests/`, browser installation, and no GitHub Actions workflow. The first cache-only attempt failed (`ENOTCACHED`); retry completed successfully with registry access.
+- Validation: `npx playwright --version` returned `1.65.2`; generated `package.json`, `package-lock.json`, `.gitignore`, `playwright.config.ts`, and `tests/example.spec.ts` are present.
+- [x] Install `playwright-bdd` — `npm ls playwright-bdd --depth=0` confirms `playwright-bdd@9.2.1`.
+- [x] Install `dotenv` — `npm ls dotenv --depth=0` confirms `dotenv@18.0.10`.
+- [x] Install `@types/node` — already included by the Playwright initializer; explicit retry completed successfully. `npm ls @types/node --depth=0` confirms `@types/node@26.6.11`.
+- [x] Open the project in VS Code — `code .` launched against the workspace; `code --version` returned `1.149.0` and VS Code processes are present. The CLI also printed a Crashpad access warning.
+- [x] Phase 1 validation — `npm ls --depth=0` confirms `@playwright/test@1.65.2`, `@types/node@26.6.11`, `dotenv@18.0.10`, and `playwright-bdd@9.2.1`; `npx playwright install --list` lists browser builds for the project Playwright version.
+
+**Phase 1 status: Complete.**
+
+### Phase 2 — Create the framework structure and configuration
+
+- [x] Create framework folders and validate them — PowerShell created all nine planned directories; `Test-Path` confirmed each exists.
+- [x] Install TypeScript and validate the compiler dependency — `npm ls typescript --depth=0` confirms `typescript@7.0.2`.
+- [x] Configure `tsconfig.json` and validate TypeScript — `npx tsc --noEmit` completed successfully.
+- [x] Create local `.env` with DemoBlaze base URL and validate the value — contains `BASE_URL=https://www.demoblaze.com/`; no credentials were needed/configured in this phase.
+- [x] Update `.gitignore` for secrets and generated files — `git check-ignore -v` confirms `.env`, reports, screenshots, test results, and `.features-gen/` are ignored. Removed an existing `package-lock.json` ignore rule so the dependency lockfile can be committed.
+- [x] Configure Playwright and `playwright-bdd` — BDD feature/step paths, Chromium, DemoBlaze base URL, timeouts, HTML reporting, and failure evidence are configured. `npx tsc --noEmit` passed. `npx playwright test --list --project=chromium` loaded the config but found zero tests, as expected before Phase 3 adds a feature.
+- [x] Run Phase 2 validation — TypeScript passed; `.env` is ignored; the configured base URL is `https://www.demoblaze.com/`.
+
+**Phase 2 status: Complete.** Phase 3 has not started.
+
+### Phase 3 — Build and run one BDD scenario without custom fixtures
+
+Chosen first flow: open the DemoBlaze homepage and verify the product categories and product cards. This is read-only and does not require test account credentials.
+
+- [x] Create the home page object and validate its TypeScript — `npx tsc --noEmit` completed successfully.
+- [x] Write the Gherkin feature — `features/homepage.feature` contains one scenario with the planned Given/Then steps.
+- [x] Implement step definitions with the built-in `page` fixture and validate TypeScript — steps use `createBdd()` and manually construct `HomePage`; `npx tsc --noEmit` completed successfully.
+- [x] Generate the BDD test and validate the generated file — `npx bddgen` completed and generated `.features-gen/features/homepage.feature.spec.js` with the scenario steps.
+- [x] Remove the Playwright starter example and confirm the BDD files remain — `tests/example.spec.ts` was already absent; verified the generated BDD test remains.
+- [x] Run the Chromium scenario and inspect its report — the initial sandboxed attempt stopped at worker spawn (`EPERM`); the retry passed 1 Chromium scenario. The embedded HTML report confirms 1 expected, 0 unexpected, 0 flaky, and 0 skipped.
+
+**Phase 3 status: Complete.** The first scenario uses Playwright's built-in `page` fixture; custom fixtures have not been introduced.
