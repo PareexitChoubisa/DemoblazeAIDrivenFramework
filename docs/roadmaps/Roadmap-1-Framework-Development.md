@@ -38,7 +38,7 @@ In the Playwright initializer, choose TypeScript, `tests` as the test folder, an
 
 - `package.json` and lockfile
 - `playwright.config.ts`
-- `tsconfig.json`
+- `tsconfig.json` — add and configure in Phase 2; the Playwright initializer did not generate it in this project.
 - `.gitignore`
 - Playwright-created `tests/` files (remove starter examples when the BDD scenario is ready)
 
@@ -205,3 +205,19 @@ npx playwright show-report reports/html-report
 5. Add a few scenarios and observe repeated setup.
 6. Introduce custom fixtures and rerun the same scenarios.
 7. Add scripts and expand to more pages and flows as needed.
+
+## Progress
+
+### Phase 1 — Initialize the project
+
+- [x] Check Node.js version — `node -v` returned `v24.21.0`.
+- [x] Check npm version — `npm -v` returned `11.19.0`.
+- [x] Initialize Playwright with TypeScript and install browsers — selected TypeScript, `tests/`, browser installation, and no GitHub Actions workflow. The first cache-only attempt failed (`ENOTCACHED`); retry completed successfully with registry access.
+- Validation: `npx playwright --version` returned `1.65.2`; generated `package.json`, `package-lock.json`, `.gitignore`, `playwright.config.ts`, and `tests/example.spec.ts` are present.
+- [x] Install `playwright-bdd` — `npm ls playwright-bdd --depth=0` confirms `playwright-bdd@9.2.1`.
+- [x] Install `dotenv` — `npm ls dotenv --depth=0` confirms `dotenv@18.0.10`.
+- [x] Install `@types/node` — already included by the Playwright initializer; explicit retry completed successfully. `npm ls @types/node --depth=0` confirms `@types/node@26.6.11`.
+- [x] Open the project in VS Code — `code .` launched against the workspace; `code --version` returned `1.149.0` and VS Code processes are present. The CLI also printed a Crashpad access warning.
+- [x] Phase 1 validation — `npm ls --depth=0` confirms `@playwright/test@1.65.2`, `@types/node@26.6.11`, `dotenv@18.0.10`, and `playwright-bdd@9.2.1`; `npx playwright install --list` lists browser builds for the project Playwright version.
+
+**Phase 1 status: Complete.** No Phase 2 work has started.
