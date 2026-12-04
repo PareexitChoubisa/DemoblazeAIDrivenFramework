@@ -1,29 +1,39 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 
 export class HomePage {
-  private readonly phonesCategory: Locator;
-  private readonly laptopsCategory: Locator;
-  private readonly monitorsCategory: Locator;
-  private readonly productCards: Locator;
+  private readonly phones_category: Locator;
+  private readonly laptops_category: Locator;
+  private readonly monitors_category: Locator;
+  private readonly product_cards: Locator;
 
   constructor(private readonly page: Page) {
-    this.phonesCategory = page.getByRole('link', { name: 'Phones', exact: true });
-    this.laptopsCategory = page.getByRole('link', { name: 'Laptops', exact: true });
-    this.monitorsCategory = page.getByRole('link', { name: 'Monitors', exact: true });
-    this.productCards = page.locator('#tbodyid .card');
+    this.phones_category = page.getByRole('link', { name: 'Phones', exact: true });
+    this.laptops_category = page.getByRole('link', { name: 'Laptops', exact: true });
+    this.monitors_category = page.getByRole('link', { name: 'Monitors', exact: true });
+    this.product_cards = page.locator('#tbodyid .card');
   }
 
   async navigate(): Promise<void> {
     await this.page.goto('/');
   }
 
-  async verifyProductCategoriesVisible(): Promise<void> {
-    await expect(this.phonesCategory).toBeVisible();
-    await expect(this.laptopsCategory).toBeVisible();
-    await expect(this.monitorsCategory).toBeVisible();
+  async selectPhonesCategory(): Promise<void> {
+    await this.phones_category.click();
   }
 
-  async verifyProductsDisplayed(): Promise<void> {
-    await expect(this.productCards.first()).toBeVisible();
+  getPhonesCategory(): Locator {
+    return this.phones_category;
+  }
+
+  getLaptopsCategory(): Locator {
+    return this.laptops_category;
+  }
+
+  getMonitorsCategory(): Locator {
+    return this.monitors_category;
+  }
+
+  getFirstProductCard(): Locator {
+    return this.product_cards.first();
   }
 }
